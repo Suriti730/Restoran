@@ -1,0 +1,68 @@
+import React from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { userContext } from "../App";
+import { useContext } from "react";
+
+
+const AdminNav = () => {
+  const { udata, setudata } = useContext(userContext);
+  const navigate = useNavigate();
+
+  function onlogout() {
+    setudata(null);
+    sessionStorage.clear();
+    navigate("/home");
+  }
+
+  return (
+    <>
+      <div className="container-xxl position-relative p-0">
+        <nav className="navbar navbar-expand-lg navbar-dark bg-dark px-4 px-lg-5 py-3 py-lg-0">
+          <Link to="/" className="navbar-brand p-0">
+            <h1 className="text-primary m-0"><i className="fa fa-utensils me-3"></i>Restoran</h1>
+          </Link>
+          <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+            <span className="fa fa-bars"></span>
+          </button>
+
+          <div className="collapse navbar-collapse" id="navbarCollapse">
+            <div className="navbar-nav ms-auto py-0 pe-4">
+              <div className="d-flex align-items-center  px-3 "> {
+                udata === null ?
+                  <h4 class="flex-shrink-0 text-white text-start text-primary fw-normal">Welcome Guest</h4>
+                  :
+                  null
+              }
+              </div>
+
+              {
+                udata === null ?
+                  <>
+                    <Link to="/login" className="nav-item nav-link">Login</Link>
+                  </> :
+                  <>
+                    <Link to="/adminhome" className="nav-item nav-link active">Home</Link>
+                    <Link to="/managemenu" className="nav-item nav-link">Manage Menu</Link>
+                    <Link to="/listofusers" className="nav-item nav-link">List of user</Link>
+                    <Link to="/searchuser" className="nav-item nav-link">Search User</Link>
+                    <Link to="/vieworder" className="nav-item nav-link">View Order</Link>
+                    <Link to="/changepassword" className="nav-item nav-link">Change Password</Link>
+                    <Link to="/usermsg" className="nav-item nav-link">Contact Messages</Link>
+                  </>
+              }
+            </div>
+            {
+              udata === null ?
+                <Link to="/signup" className="btn btn-primary py-2 px-4">Create An Account</Link>
+                :
+                <button className="btn btn-primary  py-2 px-4" onClick={onlogout}>Logout</button>
+            }
+          </div>
+        </nav>
+      </div>
+
+    </>
+  )
+}
+
+export default AdminNav
